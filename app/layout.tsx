@@ -8,25 +8,25 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: 'Sava — Arsip Tautan & Tiket Digital',
+  title: 'Sava',
   description:
-    'Arsip tiket taktil untuk menyimpan URL web dan video YouTube dengan kategori, tag, dan analitik.',
+    'Arsip untuk menyimpan URL web dan video YouTube dengan kategori, tag, dan analitik.',
   appleWebApp: {
     capable: true,
     statusBarStyle: 'default',
     title: 'Sava',
   },
   openGraph: {
-    title: 'Sava — Arsip Tautan & Tiket Digital',
+    title: 'Sava',
     description:
-      'Arsip tiket taktil untuk menyimpan URL web dan video YouTube dengan kategori, tag, dan analitik.',
+      'Arsip untuk menyimpan URL web dan video YouTube dengan kategori, tag, dan analitik.',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Sava — Arsip Tautan & Tiket Digital',
+    title: 'Sava',
     description:
-      'Arsip tiket taktil untuk menyimpan URL web dan video YouTube dengan kategori, tag, dan analitik.',
+      'Arsip untuk menyimpan URL web dan video YouTube dengan kategori, tag, dan analitik.',
   },
 };
 
