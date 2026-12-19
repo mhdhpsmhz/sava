@@ -1,15 +1,24 @@
-'use client';
+"use client";
 
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { useSavaStore, type CreateLinkInput, type UpdateLinkInput } from '@/store/sava-store';
-import type { LinkMetadataResponse } from '@/lib/types';
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  useSavaStore,
+  type CreateLinkInput,
+  type UpdateLinkInput,
+} from "@/store/sava-store";
+import type { LinkMetadataResponse } from "@/lib/types";
 
 export function useLinksQuery() {
   const links = useSavaStore((s) => s.links);
   const hasHydrated = useSavaStore((s) => s.hasHydrated);
 
   return useQuery({
-    queryKey: ['sava', 'links', links.length, links.map((l) => l.updatedAt).join(',')],
+    queryKey: [
+      "sava",
+      "links",
+      links.length,
+      links.map((l) => l.updatedAt).join(","),
+    ],
     queryFn: async () => links,
     initialData: links,
     enabled: hasHydrated,
@@ -22,7 +31,12 @@ export function useCategoriesQuery() {
   const hasHydrated = useSavaStore((s) => s.hasHydrated);
 
   return useQuery({
-    queryKey: ['sava', 'categories', categories.length, categories.map((c) => `${c.id}:${c.name}:${c.color}:${c.icon}`).join(',')],
+    queryKey: [
+      "sava",
+      "categories",
+      categories.length,
+      categories.map((c) => `${c.id}:${c.name}:${c.color}:${c.icon}`).join(","),
+    ],
     queryFn: async () => categories,
     initialData: categories,
     enabled: hasHydrated,
@@ -35,7 +49,12 @@ export function useTagsQuery() {
   const hasHydrated = useSavaStore((s) => s.hasHydrated);
 
   return useQuery({
-    queryKey: ['sava', 'tags', tags.length, tags.map((t) => `${t.id}:${t.name}:${t.color}`).join(',')],
+    queryKey: [
+      "sava",
+      "tags",
+      tags.length,
+      tags.map((t) => `${t.id}:${t.name}:${t.color}`).join(","),
+    ],
     queryFn: async () => tags,
     initialData: tags,
     enabled: hasHydrated,
@@ -43,23 +62,25 @@ export function useTagsQuery() {
   });
 }
 
-export async function fetchUrlMetadata(url: string): Promise<LinkMetadataResponse> {
+export async function fetchUrlMetadata(
+  url: string,
+): Promise<LinkMetadataResponse> {
   const res = await fetch(`/api/metadata?url=${encodeURIComponent(url)}`);
   if (!res.ok) {
-    throw new Error('Gagal mengambil metadata tautan');
+    throw new Error("Gagal mengambil metadata tautan");
   }
   return res.json() as Promise<LinkMetadataResponse>;
 }
 
-export function useIconifySearchQuery(query: string, prefix = '') {
+export function useIconifySearchQuery(query: string, prefix = "") {
   return useQuery({
-    queryKey: ['iconify', query.trim().toLowerCase(), prefix],
+    queryKey: ["iconify", query.trim().toLowerCase(), prefix],
     queryFn: async () => {
       const params = new URLSearchParams({ q: query.trim() });
-      if (prefix) params.set('prefixes', prefix);
+      if (prefix) params.set("prefixes", prefix);
       const res = await fetch(`/api/iconify?${params.toString()}`);
       if (!res.ok) {
-        throw new Error('Gagal memuat ikon');
+        throw new Error("Gagal memuat ikon");
       }
       const data = (await res.json()) as { icons: string[] };
       return data.icons;
@@ -73,7 +94,7 @@ export function useSavaMutations() {
   const store = useSavaStore();
 
   const invalidateAll = () => {
-    void queryClient.invalidateQueries({ queryKey: ['sava'] });
+    void queryClient.invalidateQueries({ queryKey: ["sava"] });
   };
 
   const addLinkMutation = useMutation({
@@ -98,8 +119,12 @@ export function useSavaMutations() {
   });
 
   const updateCategoryMutation = useMutation({
-    mutationFn: async (input: { id: string; name: string; icon: string; color: string }) =>
-      store.updateCategory(input),
+    mutationFn: async (input: {
+      id: string;
+      name: string;
+      icon: string;
+      color: string;
+    }) => store.updateCategory(input),
     onSuccess: invalidateAll,
   });
 
@@ -109,7 +134,8 @@ export function useSavaMutations() {
   });
 
   const addTagMutation = useMutation({
-    mutationFn: async (input: { name: string; color: string }) => store.addTag(input),
+    mutationFn: async (input: { name: string; color: string }) =>
+      store.addTag(input),
     onSuccess: invalidateAll,
   });
 

@@ -5,8 +5,8 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -83,8 +83,12 @@ body {
   background-image:
     radial-gradient(rgba(28, 27, 24, 0.03) 1px, transparent 0),
     radial-gradient(rgba(140, 125, 100, 0.035) 1px, transparent 0);
-  background-size: 24px 24px, 13px 13px;
-  background-position: 0 0, 7px 9px;
+  background-size:
+    24px 24px,
+    13px 13px;
+  background-position:
+    0 0,
+    7px 9px;
 }
 
 .ticket-surface {
@@ -215,7 +219,7 @@ body {
 .ticket-corner-tr::before,
 .ticket-corner-bl::before,
 .ticket-corner-br::before {
-  content: '';
+  content: "";
   position: absolute;
   width: 22px;
   height: 22px;

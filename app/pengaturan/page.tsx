@@ -263,9 +263,7 @@ export default function PengaturanPage() {
                   <RefreshCw
                     className={`mr-1.5 h-4 w-4 ${isAccountSyncing ? "animate-spin" : ""}`}
                   />
-                  {isAccountSyncing
-                    ? "Menyinkronkan..."
-                    : "Sinkronkan"}
+                  {isAccountSyncing ? "Menyinkronkan..." : "Sinkronkan"}
                 </Button>
               </div>
             </div>
@@ -378,7 +376,7 @@ export default function PengaturanPage() {
                 return (
                   <label
                     key={option.value}
-                    className={`cursor-pointer rounded-md px-3 py-1.5 text-xs font-medium transition-colors select-none has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-[#1C1B18]/40 has-[:focus-visible]:ring-offset-1 ${
+                    className={`cursor-pointer rounded-md px-3 py-1.5 text-xs font-medium transition-colors select-none has-focus-visible:ring-2 has-focus-visible:ring-[#1C1B18]/40 has-focus-visible:ring-offset-1 ${
                       selected
                         ? "bg-[#1C1B18] text-[#FDFBF7]"
                         : "text-[#686258] hover:text-[#1C1B18]"

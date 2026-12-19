@@ -1,41 +1,47 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import Link from 'next/link';
-import { useForm } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { CheckCircle2, Loader2, Mail } from 'lucide-react';
-import { toast } from 'sonner';
-import { AuthTicketShell } from '@/components/auth-ticket-shell';
-import { Button, buttonVariants } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { forgotPasswordSchema, type ForgotPasswordFormValues } from '@/lib/schemas';
-import { formatSupabaseAuthError, getSupabaseClient } from '@/lib/supabase';
+import { useState } from "react";
+import Link from "next/link";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { CheckCircle2, Loader2, Mail } from "lucide-react";
+import { toast } from "sonner";
+import { AuthTicketShell } from "@/components/auth-ticket-shell";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import {
+  forgotPasswordSchema,
+  type ForgotPasswordFormValues,
+} from "@/lib/schemas";
+import { formatSupabaseAuthError, getSupabaseClient } from "@/lib/supabase";
 
 export default function LupaKataSandiPage() {
   const [sentEmail, setSentEmail] = useState<string | null>(null);
 
   const form = useForm<ForgotPasswordFormValues>({
     resolver: zodResolver(forgotPasswordSchema),
-    defaultValues: { email: '' },
+    defaultValues: { email: "" },
   });
 
   const onSubmit = async (values: ForgotPasswordFormValues) => {
     const supabase = getSupabaseClient();
     if (!supabase) {
-      toast.error('Konfigurasi Supabase belum tersedia');
+      toast.error("Konfigurasi Supabase belum tersedia");
       return;
     }
 
     const redirectTo =
-      typeof window !== 'undefined'
+      typeof window !== "undefined"
         ? `${window.location.origin}/auth/callback?next=/reset-kata-sandi`
         : undefined;
 
-    const { error } = await supabase.auth.resetPasswordForEmail(values.email.trim(), {
-      redirectTo,
-    });
+    const { error } = await supabase.auth.resetPasswordForEmail(
+      values.email.trim(),
+      {
+        redirectTo,
+      },
+    );
 
     if (error) {
       toast.error(formatSupabaseAuthError(error.message));
@@ -43,7 +49,7 @@ export default function LupaKataSandiPage() {
     }
 
     setSentEmail(values.email.trim());
-    toast.success('Tautan pemulihan terkirim');
+    toast.success("Tautan pemulihan terkirim");
   };
 
   return (
@@ -64,14 +70,15 @@ export default function LupaKataSandiPage() {
           <div className="flex items-center gap-2.5 text-[#2C5248]">
             <CheckCircle2 className="h-5 w-5 shrink-0" />
             <span className="text-sm font-medium">
-              Tautan pemulihan dikirim ke <span className="font-mono">{sentEmail}</span>
+              Tautan pemulihan dikirim ke{" "}
+              <span className="font-mono">{sentEmail}</span>
             </span>
           </div>
           <Link
             href="/login"
             className={buttonVariants({
-              variant: 'outline',
-              className: 'w-full border-[#D6CEBE]',
+              variant: "outline",
+              className: "w-full border-[#D6CEBE]",
             })}
           >
             Kembali ke Masuk
@@ -87,10 +94,12 @@ export default function LupaKataSandiPage() {
               autoComplete="email"
               placeholder="nama@domain.com"
               className="bg-[#F4EFE4]/60 border-[#D6CEBE]"
-              {...form.register('email')}
+              {...form.register("email")}
             />
             {form.formState.errors.email && (
-              <p className="text-xs text-[#B93829]">{form.formState.errors.email.message}</p>
+              <p className="text-xs text-[#B93829]">
+                {form.formState.errors.email.message}
+              </p>
             )}
           </div>
 

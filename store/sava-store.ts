@@ -1,14 +1,14 @@
-'use client';
+"use client";
 
-import { create } from 'zustand';
-import { persist } from 'zustand/middleware';
+import { create } from "zustand";
+import { persist } from "zustand/middleware";
 import type {
   AppSettings,
   Category,
   LinkMetadataResponse,
   SavedLink,
   Tag,
-} from '@/lib/types';
+} from "@/lib/types";
 import {
   detectLinkType,
   extractDomain,
@@ -17,8 +17,8 @@ import {
   getNextSerialNumber,
   getYouTubeThumbnailUrl,
   normalizeUrl,
-} from '@/lib/sava-logic';
-import { getSupabaseClient } from '@/lib/supabase';
+} from "@/lib/sava-logic";
+import { getSupabaseClient } from "@/lib/supabase";
 
 export interface CreateLinkInput {
   url: string;
@@ -52,8 +52,17 @@ interface SavaState {
   deleteLink: (id: string) => void;
 
   // Category Actions
-  addCategory: (input: { name: string; icon: string; color: string }) => Category;
-  updateCategory: (input: { id: string; name: string; icon: string; color: string }) => Category | null;
+  addCategory: (input: {
+    name: string;
+    icon: string;
+    color: string;
+  }) => Category;
+  updateCategory: (input: {
+    id: string;
+    name: string;
+    icon: string;
+    color: string;
+  }) => Category | null;
   deleteCategory: (id: string) => void;
 
   // Tag Actions
@@ -76,18 +85,21 @@ interface SavaState {
 const DEFAULT_SETTINGS: AppSettings = {
   autoFetchMetadata: true,
   confirmBeforeDelete: true,
-  cardDensity: 'comfortable',
-  profileName: '',
-  profileEmail: '',
+  cardDensity: "comfortable",
+  profileName: "",
+  profileEmail: "",
 };
 
 function generateId(): string {
-  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+  if (
+    typeof crypto !== "undefined" &&
+    typeof crypto.randomUUID === "function"
+  ) {
     return crypto.randomUUID();
   }
-  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (c) => {
+  return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, (c) => {
     const r = (Math.random() * 16) | 0;
-    const v = c === 'x' ? r : (r & 0x3) | 0x8;
+    const v = c === "x" ? r : (r & 0x3) | 0x8;
     return v.toString(16);
   });
 }
@@ -97,7 +109,7 @@ async function syncLinkToSupabase(link: SavedLink) {
   if (!supabase) return;
   const { data } = await supabase.auth.getUser();
   if (!data.user) return;
-  await supabase.from('sava_links').upsert({
+  await supabase.from("sava_links").upsert({
     id: link.id,
     user_id: data.user.id,
     serial_number: link.serialNumber,
@@ -119,7 +131,11 @@ async function removeLinkFromSupabase(id: string) {
   if (!supabase) return;
   const { data } = await supabase.auth.getUser();
   if (!data.user) return;
-  await supabase.from('sava_links').delete().eq('id', id).eq('user_id', data.user.id);
+  await supabase
+    .from("sava_links")
+    .delete()
+    .eq("id", id)
+    .eq("user_id", data.user.id);
 }
 
 async function syncCategoryToSupabase(category: Category) {
@@ -127,7 +143,7 @@ async function syncCategoryToSupabase(category: Category) {
   if (!supabase) return;
   const { data } = await supabase.auth.getUser();
   if (!data.user) return;
-  await supabase.from('sava_categories').upsert({
+  await supabase.from("sava_categories").upsert({
     id: category.id,
     user_id: data.user.id,
     name: category.name,
@@ -142,7 +158,11 @@ async function removeCategoryFromSupabase(id: string) {
   if (!supabase) return;
   const { data } = await supabase.auth.getUser();
   if (!data.user) return;
-  await supabase.from('sava_categories').delete().eq('id', id).eq('user_id', data.user.id);
+  await supabase
+    .from("sava_categories")
+    .delete()
+    .eq("id", id)
+    .eq("user_id", data.user.id);
 }
 
 async function syncTagToSupabase(tag: Tag) {
@@ -150,7 +170,7 @@ async function syncTagToSupabase(tag: Tag) {
   if (!supabase) return;
   const { data } = await supabase.auth.getUser();
   if (!data.user) return;
-  await supabase.from('sava_tags').upsert({
+  await supabase.from("sava_tags").upsert({
     id: tag.id,
     user_id: data.user.id,
     name: tag.name,
@@ -164,7 +184,11 @@ async function removeTagFromSupabase(id: string) {
   if (!supabase) return;
   const { data } = await supabase.auth.getUser();
   if (!data.user) return;
-  await supabase.from('sava_tags').delete().eq('id', id).eq('user_id', data.user.id);
+  await supabase
+    .from("sava_tags")
+    .delete()
+    .eq("id", id)
+    .eq("user_id", data.user.id);
 }
 
 export const useSavaStore = create<SavaState>()(
@@ -183,12 +207,18 @@ export const useSavaStore = create<SavaState>()(
         const normalizedUrl = normalizeUrl(input.url);
         const type = input.metadata?.type ?? detectLinkType(normalizedUrl);
         const domain = input.metadata?.domain ?? extractDomain(normalizedUrl);
-        const ytId = type === 'youtube' ? extractYouTubeId(normalizedUrl) : null;
+        const ytId =
+          type === "youtube" ? extractYouTubeId(normalizedUrl) : null;
         const previewImageUrl =
-          input.metadata?.previewImageUrl || (ytId ? getYouTubeThumbnailUrl(ytId) : '');
-        const faviconUrl = input.metadata?.faviconUrl || getFaviconUrl(normalizedUrl);
+          input.metadata?.previewImageUrl ||
+          (ytId ? getYouTubeThumbnailUrl(ytId) : "");
+        const faviconUrl =
+          input.metadata?.faviconUrl || getFaviconUrl(normalizedUrl);
         const resolvedTitle =
-          input.title?.trim() || input.metadata?.title?.trim() || domain || normalizedUrl;
+          input.title?.trim() ||
+          input.metadata?.title?.trim() ||
+          domain ||
+          normalizedUrl;
 
         const newLink: SavedLink = {
           id: generateId(),
@@ -221,17 +251,25 @@ export const useSavaStore = create<SavaState>()(
         const urlChanged = normalizedUrl !== existing.url;
         const type = input.metadata?.type ?? detectLinkType(normalizedUrl);
         const domain = input.metadata?.domain ?? extractDomain(normalizedUrl);
-        const ytId = type === 'youtube' ? extractYouTubeId(normalizedUrl) : null;
+        const ytId =
+          type === "youtube" ? extractYouTubeId(normalizedUrl) : null;
 
         const previewImageUrl =
           input.metadata?.previewImageUrl ??
-          (urlChanged ? (ytId ? getYouTubeThumbnailUrl(ytId) : '') : existing.previewImageUrl);
+          (urlChanged
+            ? ytId
+              ? getYouTubeThumbnailUrl(ytId)
+              : ""
+            : existing.previewImageUrl);
         const faviconUrl =
           input.metadata?.faviconUrl ??
           (urlChanged ? getFaviconUrl(normalizedUrl) : existing.faviconUrl);
 
         const resolvedTitle =
-          input.title?.trim() || input.metadata?.title?.trim() || domain || normalizedUrl;
+          input.title?.trim() ||
+          input.metadata?.title?.trim() ||
+          domain ||
+          normalizedUrl;
 
         const updated: SavedLink = {
           ...existing,
@@ -286,7 +324,9 @@ export const useSavaStore = create<SavaState>()(
           color: input.color.trim(),
         };
         set((state) => ({
-          categories: state.categories.map((c) => (c.id === input.id ? updated : c)),
+          categories: state.categories.map((c) =>
+            c.id === input.id ? updated : c,
+          ),
         }));
         void syncCategoryToSupabase(updated);
         return updated;
@@ -295,7 +335,9 @@ export const useSavaStore = create<SavaState>()(
       deleteCategory: (id) => {
         set((state) => ({
           categories: state.categories.filter((c) => c.id !== id),
-          links: state.links.map((l) => (l.categoryId === id ? { ...l, categoryId: null } : l)),
+          links: state.links.map((l) =>
+            l.categoryId === id ? { ...l, categoryId: null } : l,
+          ),
         }));
         void removeCategoryFromSupabase(id);
       },
@@ -349,17 +391,20 @@ export const useSavaStore = create<SavaState>()(
         if (supabase) {
           void supabase.auth.getUser().then(({ data }) => {
             if (!data.user) return;
-            void supabase.from('sava_user_settings').upsert({
+            void supabase.from("sava_user_settings").upsert({
               user_id: data.user.id,
               auto_fetch_metadata: nextSettings.autoFetchMetadata,
               confirm_before_delete: nextSettings.confirmBeforeDelete,
               card_density: nextSettings.cardDensity,
             });
-            if (partial.profileName !== undefined || partial.profileEmail !== undefined) {
-              void supabase.from('profiles').upsert({
+            if (
+              partial.profileName !== undefined ||
+              partial.profileEmail !== undefined
+            ) {
+              void supabase.from("profiles").upsert({
                 id: data.user.id,
                 full_name: nextSettings.profileName,
-                email: nextSettings.profileEmail || data.user.email || '',
+                email: nextSettings.profileEmail || data.user.email || "",
               });
             }
           });
@@ -368,18 +413,18 @@ export const useSavaStore = create<SavaState>()(
 
       saveProfileNameToSupabase: async (userId, name) => {
         const supabase = getSupabaseClient();
-        if (!supabase) throw new Error('Supabase belum dikonfigurasi.');
+        if (!supabase) throw new Error("Supabase belum dikonfigurasi.");
 
         const { data, error: userError } = await supabase.auth.getUser();
         if (userError) throw userError;
         if (!data.user || data.user.id !== userId) {
-          throw new Error('Sesi akun tidak valid. Silakan masuk kembali.');
+          throw new Error("Sesi akun tidak valid. Silakan masuk kembali.");
         }
 
-        const { error: profileError } = await supabase.from('profiles').upsert({
+        const { error: profileError } = await supabase.from("profiles").upsert({
           id: userId,
           full_name: name,
-          email: data.user.email ?? get().settings.profileEmail ?? '',
+          email: data.user.email ?? get().settings.profileEmail ?? "",
         });
         if (profileError) throw profileError;
 
@@ -392,7 +437,7 @@ export const useSavaStore = create<SavaState>()(
         });
         if (metadataError) {
           throw new Error(
-            `Nama profil tersimpan, tetapi metadata akun gagal diperbarui: ${metadataError.message}`
+            `Nama profil tersimpan, tetapi metadata akun gagal diperbarui: ${metadataError.message}`,
           );
         }
       },
@@ -400,7 +445,9 @@ export const useSavaStore = create<SavaState>()(
       importArchiveData: (payload) => {
         set((state) => ({
           links: Array.isArray(payload.links) ? payload.links : state.links,
-          categories: Array.isArray(payload.categories) ? payload.categories : state.categories,
+          categories: Array.isArray(payload.categories)
+            ? payload.categories
+            : state.categories,
           tags: Array.isArray(payload.tags) ? payload.tags : state.tags,
         }));
       },
@@ -417,29 +464,42 @@ export const useSavaStore = create<SavaState>()(
         const supabase = getSupabaseClient();
         if (!supabase) return false;
         try {
-          const [linksRes, catsRes, tagsRes, profileRes, settingsRes] = await Promise.all([
-            supabase
-              .from('sava_links')
-              .select('*')
-              .eq('user_id', userId)
-              .order('created_at', { ascending: false }),
-            supabase
-              .from('sava_categories')
-              .select('*')
-              .eq('user_id', userId)
-              .order('created_at', { ascending: false }),
-            supabase
-              .from('sava_tags')
-              .select('*')
-              .eq('user_id', userId)
-              .order('created_at', { ascending: false }),
-            supabase.from('profiles').select('*').eq('id', userId).maybeSingle(),
-            supabase.from('sava_user_settings').select('*').eq('user_id', userId).maybeSingle(),
-          ]);
+          const [linksRes, catsRes, tagsRes, profileRes, settingsRes] =
+            await Promise.all([
+              supabase
+                .from("sava_links")
+                .select("*")
+                .eq("user_id", userId)
+                .order("created_at", { ascending: false }),
+              supabase
+                .from("sava_categories")
+                .select("*")
+                .eq("user_id", userId)
+                .order("created_at", { ascending: false }),
+              supabase
+                .from("sava_tags")
+                .select("*")
+                .eq("user_id", userId)
+                .order("created_at", { ascending: false }),
+              supabase
+                .from("profiles")
+                .select("*")
+                .eq("id", userId)
+                .maybeSingle(),
+              supabase
+                .from("sava_user_settings")
+                .select("*")
+                .eq("user_id", userId)
+                .maybeSingle(),
+            ]);
 
-          const syncError = [linksRes, catsRes, tagsRes, profileRes, settingsRes].find(
-            (result) => result.error
-          )?.error;
+          const syncError = [
+            linksRes,
+            catsRes,
+            tagsRes,
+            profileRes,
+            settingsRes,
+          ].find((result) => result.error)?.error;
           if (syncError) throw syncError;
 
           set((state) => ({
@@ -447,15 +507,17 @@ export const useSavaStore = create<SavaState>()(
               linksRes.data && !linksRes.error
                 ? linksRes.data.map((r) => ({
                     id: String(r.id),
-                    serialNumber: String(r.serial_number ?? 'SV-0001'),
+                    serialNumber: String(r.serial_number ?? "SV-0001"),
                     url: String(r.url),
                     title: String(r.title),
-                    type: r.type === 'youtube' ? 'youtube' : 'web',
-                    domain: String(r.domain ?? ''),
-                    faviconUrl: String(r.favicon_url ?? ''),
-                    previewImageUrl: String(r.preview_image_url ?? ''),
+                    type: r.type === "youtube" ? "youtube" : "web",
+                    domain: String(r.domain ?? ""),
+                    faviconUrl: String(r.favicon_url ?? ""),
+                    previewImageUrl: String(r.preview_image_url ?? ""),
                     categoryId: r.category_id ? String(r.category_id) : null,
-                    tagIds: Array.isArray(r.tag_ids) ? r.tag_ids.map(String) : [],
+                    tagIds: Array.isArray(r.tag_ids)
+                      ? r.tag_ids.map(String)
+                      : [],
                     createdAt: String(r.created_at),
                     updatedAt: String(r.updated_at ?? r.created_at),
                   }))
@@ -483,19 +545,27 @@ export const useSavaStore = create<SavaState>()(
               ...state.settings,
               ...(profileRes.data
                 ? {
-                    profileName: String(profileRes.data.full_name ?? state.settings.profileName),
-                    profileEmail: String(profileRes.data.email ?? state.settings.profileEmail),
+                    profileName: String(
+                      profileRes.data.full_name ?? state.settings.profileName,
+                    ),
+                    profileEmail: String(
+                      profileRes.data.email ?? state.settings.profileEmail,
+                    ),
                   }
                 : {}),
               ...(settingsRes.data
                 ? {
-                    autoFetchMetadata: Boolean(settingsRes.data.auto_fetch_metadata),
-                    confirmBeforeDelete: Boolean(settingsRes.data.confirm_before_delete),
+                    autoFetchMetadata: Boolean(
+                      settingsRes.data.auto_fetch_metadata,
+                    ),
+                    confirmBeforeDelete: Boolean(
+                      settingsRes.data.confirm_before_delete,
+                    ),
                     cardDensity:
-                      settingsRes.data.card_density === 'compact' ||
-                      settingsRes.data.card_density === 'balanced'
+                      settingsRes.data.card_density === "compact" ||
+                      settingsRes.data.card_density === "balanced"
                         ? settingsRes.data.card_density
-                        : 'comfortable',
+                        : "comfortable",
                   }
                 : {}),
             },
@@ -508,10 +578,10 @@ export const useSavaStore = create<SavaState>()(
       },
     }),
     {
-      name: 'sava-archive-storage',
+      name: "sava-archive-storage",
       onRehydrateStorage: () => (state) => {
         state?.setHasHydrated(true);
       },
-    }
-  )
+    },
+  ),
 );

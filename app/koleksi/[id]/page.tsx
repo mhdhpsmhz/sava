@@ -1,9 +1,9 @@
-'use client';
+"use client";
 
-import { use, useMemo, useState } from 'react';
-import Link from 'next/link';
-import { useRouter } from 'next/navigation';
-import { Icon } from '@iconify/react';
+import { use, useMemo, useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { Icon } from "@iconify/react";
 import {
   ArrowLeft,
   Check,
@@ -13,21 +13,25 @@ import {
   Pencil,
   Play,
   Trash2,
-} from 'lucide-react';
-import { toast } from 'sonner';
-import { Button, buttonVariants } from '@/components/ui/button';
-import { LinkFormDialog } from '@/components/link-form-dialog';
-import { ConfirmDialog } from '@/components/confirm-dialog';
-import { extractYouTubeId, getContrastColor } from '@/lib/sava-logic';
+} from "lucide-react";
+import { toast } from "sonner";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { LinkFormDialog } from "@/components/link-form-dialog";
+import { ConfirmDialog } from "@/components/confirm-dialog";
+import { extractYouTubeId, getContrastColor } from "@/lib/sava-logic";
 import {
   useCategoriesQuery,
   useLinksQuery,
   useSavaMutations,
   useTagsQuery,
-} from '@/hooks/use-sava-queries';
-import { useSavaStore } from '@/store/sava-store';
+} from "@/hooks/use-sava-queries";
+import { useSavaStore } from "@/store/sava-store";
 
-export default function LinkDetailPage({ params }: { params: Promise<{ id: string }> }) {
+export default function LinkDetailPage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
   const { id } = use(params);
   const router = useRouter();
 
@@ -35,7 +39,9 @@ export default function LinkDetailPage({ params }: { params: Promise<{ id: strin
   const { data: categories = [] } = useCategoriesQuery();
   const { data: tags = [] } = useTagsQuery();
   const { deleteLinkMutation } = useSavaMutations();
-  const confirmBeforeDelete = useSavaStore((s) => s.settings.confirmBeforeDelete);
+  const confirmBeforeDelete = useSavaStore(
+    (s) => s.settings.confirmBeforeDelete,
+  );
 
   const [editOpen, setEditOpen] = useState(false);
   const [deleteOpen, setDeleteOpen] = useState(false);
@@ -45,8 +51,11 @@ export default function LinkDetailPage({ params }: { params: Promise<{ id: strin
 
   const link = useMemo(() => links.find((l) => l.id === id), [links, id]);
   const category = useMemo(
-    () => (link?.categoryId ? categories.find((c) => c.id === link.categoryId) ?? null : null),
-    [categories, link]
+    () =>
+      link?.categoryId
+        ? (categories.find((c) => c.id === link.categoryId) ?? null)
+        : null,
+    [categories, link],
   );
   const linkTags = useMemo(
     () =>
@@ -55,18 +64,20 @@ export default function LinkDetailPage({ params }: { params: Promise<{ id: strin
             .map((tid) => tags.find((t) => t.id === tid))
             .filter((t): t is NonNullable<typeof t> => Boolean(t))
         : [],
-    [tags, link]
+    [tags, link],
   );
 
   if (!link) {
     return (
       <div className="ticket-surface rounded-lg border border-dashed border-[#D6CEBE] py-16 px-6 text-center space-y-4">
-        <p className="text-base font-medium text-[#1C1B18]">Tautan tidak ditemukan</p>
+        <p className="text-base font-medium text-[#1C1B18]">
+          Tautan tidak ditemukan
+        </p>
         <Link
           href="/"
           className={buttonVariants({
-            variant: 'outline',
-            className: 'border-[#D6CEBE]',
+            variant: "outline",
+            className: "border-[#D6CEBE]",
           })}
         >
           <ArrowLeft className="h-4 w-4 mr-1.5" />
@@ -76,25 +87,25 @@ export default function LinkDetailPage({ params }: { params: Promise<{ id: strin
     );
   }
 
-  const isYouTube = link.type === 'youtube';
+  const isYouTube = link.type === "youtube";
   const youtubeId = isYouTube ? extractYouTubeId(link.url) : null;
-  const stubAccent = isYouTube ? '#C83E2B' : '#2C5248';
+  const stubAccent = isYouTube ? "#C83E2B" : "#2C5248";
 
   const handleCopyUrl = async () => {
     try {
       await navigator.clipboard.writeText(link.url);
       setCopied(true);
-      toast.success('URL disalin');
+      toast.success("URL disalin");
       setTimeout(() => setCopied(false), 1800);
     } catch {
-      toast.error('Gagal menyalin URL');
+      toast.error("Gagal menyalin URL");
     }
   };
 
   const handleDelete = async () => {
     await deleteLinkMutation.mutateAsync(link.id);
-    toast.success('Tautan dihapus');
-    router.push('/');
+    toast.success("Tautan dihapus");
+    router.push("/");
   };
 
   return (
@@ -103,8 +114,9 @@ export default function LinkDetailPage({ params }: { params: Promise<{ id: strin
         <Link
           href="/"
           className={buttonVariants({
-            variant: 'ghost',
-            className: 'text-[#686258] hover:text-[#1C1B18] hover:bg-[#EBE5D8] -ml-2',
+            variant: "ghost",
+            className:
+              "text-[#686258] hover:text-[#1C1B18] hover:bg-[#EBE5D8] -ml-2",
           })}
         >
           <ArrowLeft className="h-4 w-4 mr-1.5" />
@@ -162,7 +174,9 @@ export default function LinkDetailPage({ params }: { params: Promise<{ id: strin
             ) : (
               <div className="h-full w-full flex flex-col items-center justify-center gap-2 bg-[#EBE5D8] px-6 text-center">
                 <Globe className="h-10 w-10 text-[#2C5248]" />
-                <span className="font-mono text-sm text-[#686258]">{link.domain}</span>
+                <span className="font-mono text-sm text-[#686258]">
+                  {link.domain}
+                </span>
               </div>
             )}
           </div>
@@ -189,10 +203,10 @@ export default function LinkDetailPage({ params }: { params: Promise<{ id: strin
             </div>
             <span aria-hidden="true">·</span>
             <span className="font-mono tabular-nums">
-              {new Date(link.createdAt).toLocaleDateString('id-ID', {
-                day: '2-digit',
-                month: 'short',
-                year: 'numeric',
+              {new Date(link.createdAt).toLocaleDateString("id-ID", {
+                day: "2-digit",
+                month: "short",
+                year: "numeric",
               })}
             </span>
           </div>
@@ -211,15 +225,20 @@ export default function LinkDetailPage({ params }: { params: Promise<{ id: strin
               onClick={() => void handleCopyUrl()}
               className="border-[#D6CEBE] bg-[#FDFBF7] hover:bg-[#EBE5D8] shrink-0"
             >
-              {copied ? <Check className="h-4 w-4 mr-1.5" /> : <Copy className="h-4 w-4 mr-1.5" />}
-              {copied ? 'Disalin' : 'Salin URL'}
+              {copied ? (
+                <Check className="h-4 w-4 mr-1.5" />
+              ) : (
+                <Copy className="h-4 w-4 mr-1.5" />
+              )}
+              {copied ? "Disalin" : "Salin URL"}
             </Button>
             <a
               href={link.url}
               target="_blank"
               rel="noopener noreferrer"
               className={buttonVariants({
-                className: 'bg-[#1C1B18] hover:bg-[#33312B] text-[#FDFBF7] shrink-0',
+                className:
+                  "bg-[#1C1B18] hover:bg-[#33312B] text-[#FDFBF7] shrink-0",
               })}
             >
               <ExternalLink className="h-4 w-4 mr-1.5" />
@@ -269,15 +288,19 @@ export default function LinkDetailPage({ params }: { params: Promise<{ id: strin
         {/* Stub Footer */}
         <div
           className="px-5 sm:px-7 py-3.5 flex items-center justify-between gap-4"
-          style={{ backgroundColor: isYouTube ? '#FBF3F1' : '#F3F6F4' }}
+          style={{ backgroundColor: isYouTube ? "#FBF3F1" : "#F3F6F4" }}
         >
           <div className="flex items-center gap-3">
             <span
               style={{ color: stubAccent, borderColor: stubAccent }}
               className="inline-flex items-center gap-1.5 border px-2 py-0.5 rounded-xs font-mono text-xs font-semibold tracking-wider"
             >
-              {isYouTube ? <Play className="h-3 w-3" /> : <Globe className="h-3 w-3" />}
-              {isYouTube ? 'YOUTUBE' : 'ARTIKEL WEB'}
+              {isYouTube ? (
+                <Play className="h-3 w-3" />
+              ) : (
+                <Globe className="h-3 w-3" />
+              )}
+              {isYouTube ? "YOUTUBE" : "ARTIKEL WEB"}
             </span>
             <span className="font-mono text-xs text-[#686258] tabular-nums">
               {link.serialNumber}
@@ -285,17 +308,21 @@ export default function LinkDetailPage({ params }: { params: Promise<{ id: strin
           </div>
 
           <span className="font-mono text-xs text-[#686258] tabular-nums">
-            Diperbarui{' '}
-            {new Date(link.updatedAt).toLocaleDateString('id-ID', {
-              day: '2-digit',
-              month: 'short',
-              year: 'numeric',
+            Diperbarui{" "}
+            {new Date(link.updatedAt).toLocaleDateString("id-ID", {
+              day: "2-digit",
+              month: "short",
+              year: "numeric",
             })}
           </span>
         </div>
       </article>
 
-      <LinkFormDialog open={editOpen} onOpenChange={setEditOpen} editingLink={link} />
+      <LinkFormDialog
+        open={editOpen}
+        onOpenChange={setEditOpen}
+        editingLink={link}
+      />
 
       <ConfirmDialog
         open={deleteOpen}

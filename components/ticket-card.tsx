@@ -1,13 +1,13 @@
-'use client';
+"use client";
 
-import { useRef, useState } from 'react';
-import Link from 'next/link';
-import gsap from 'gsap';
-import { Icon } from '@iconify/react';
-import { Globe, Pencil, Play, Trash2 } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { getContrastColor } from '@/lib/sava-logic';
-import type { CardDensity, Category, SavedLink, Tag } from '@/lib/types';
+import { useRef, useState } from "react";
+import Link from "next/link";
+import gsap from "gsap";
+import { Icon } from "@iconify/react";
+import { Globe, Pencil, Play, Trash2 } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { getContrastColor } from "@/lib/sava-logic";
+import type { CardDensity, Category, SavedLink, Tag } from "@/lib/types";
 
 interface TicketCardProps {
   link: SavedLink;
@@ -36,34 +36,46 @@ export function TicketCard({
   const handleMouseEnter = () => {
     const el = cardRef.current;
     if (!el) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     gsap.to(el, {
       rotation: -1.1,
       y: -4,
       duration: 0.22,
-      ease: 'power2.out',
+      ease: "power2.out",
     });
   };
 
   const handleMouseLeave = () => {
     const el = cardRef.current;
     if (!el) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     gsap.to(el, {
       rotation: 0,
       y: 0,
       duration: 0.28,
-      ease: 'power2.out',
+      ease: "power2.out",
     });
   };
 
-  const isYouTube = link.type === 'youtube';
-  const compact = density === 'compact';
-  const previewPadding = compact ? 'p-2.5 pb-0' : density === 'balanced' ? 'p-3 pb-0' : 'p-3.5 pb-0';
-  const contentPadding = compact ? 'p-3' : density === 'balanced' ? 'p-3.5' : 'p-4';
-  const contentGap = compact ? 'gap-2' : density === 'balanced' ? 'gap-2' : 'gap-2.5';
-  const stubAccent = isYouTube ? '#C83E2B' : '#2C5248';
-  const stubLabel = isYouTube ? 'YOUTUBE' : 'WEB';
+  const isYouTube = link.type === "youtube";
+  const compact = density === "compact";
+  const previewPadding = compact
+    ? "p-2.5 pb-0"
+    : density === "balanced"
+      ? "p-3 pb-0"
+      : "p-3.5 pb-0";
+  const contentPadding = compact
+    ? "p-3"
+    : density === "balanced"
+      ? "p-3.5"
+      : "p-4";
+  const contentGap = compact
+    ? "gap-2"
+    : density === "balanced"
+      ? "gap-2"
+      : "gap-2.5";
+  const stubAccent = isYouTube ? "#C83E2B" : "#2C5248";
+  const stubLabel = isYouTube ? "YOUTUBE" : "WEB";
 
   return (
     <article
@@ -108,7 +120,9 @@ export function TicketCard({
         </div>
 
         {/* Main Ticket Metadata & Title */}
-        <div className={`${contentPadding} flex-1 flex flex-col ${contentGap} pointer-events-none`}>
+        <div
+          className={`${contentPadding} flex-1 flex flex-col ${contentGap} pointer-events-none`}
+        >
           <div className="flex items-center gap-2 min-w-0">
             {link.faviconUrl && !faviconError ? (
               <img
@@ -123,7 +137,9 @@ export function TicketCard({
             ) : (
               <Globe className="h-3.5 w-3.5 text-[#2C5248] shrink-0" />
             )}
-            <span className="font-mono text-xs text-[#686258] truncate">{link.domain}</span>
+            <span className="font-mono text-xs text-[#686258] truncate">
+              {link.domain}
+            </span>
           </div>
 
           <h3 className="text-base font-semibold leading-snug text-[#1C1B18] line-clamp-2">
@@ -175,14 +191,18 @@ export function TicketCard({
       {/* Ticket Stub (Type Distinction + Serial + Edit/Delete Actions) */}
       <div
         className="px-4 py-2.5 flex items-center justify-between gap-2 rounded-b-lg"
-        style={{ backgroundColor: isYouTube ? '#FBF3F1' : '#F3F6F4' }}
+        style={{ backgroundColor: isYouTube ? "#FBF3F1" : "#F3F6F4" }}
       >
         <div className="flex items-center gap-2 min-w-0">
           <span
             style={{ color: stubAccent, borderColor: stubAccent }}
             className="inline-flex items-center gap-1 border px-1.5 py-0.5 rounded-xs font-mono text-[11px] font-semibold tracking-wider whitespace-nowrap"
           >
-            {isYouTube ? <Play className="h-2.5 w-2.5" /> : <Globe className="h-2.5 w-2.5" />}
+            {isYouTube ? (
+              <Play className="h-2.5 w-2.5" />
+            ) : (
+              <Globe className="h-2.5 w-2.5" />
+            )}
             {stubLabel}
           </span>
           <span className="font-mono text-xs text-[#686258] tabular-nums truncate">

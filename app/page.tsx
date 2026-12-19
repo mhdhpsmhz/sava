@@ -1,10 +1,10 @@
-'use client';
+"use client";
 
-import { useEffect, useState } from 'react';
-import { useRouter } from 'next/navigation';
-import { Loader2 } from 'lucide-react';
-import { CollectionView } from '@/components/collection-view';
-import { getSupabaseClient, isSupabaseConfigured } from '@/lib/supabase';
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import { Loader2 } from "lucide-react";
+import { CollectionView } from "@/components/collection-view";
+import { getSupabaseClient, isSupabaseConfigured } from "@/lib/supabase";
 
 export default function KoleksiPage() {
   const router = useRouter();
@@ -17,7 +17,7 @@ export default function KoleksiPage() {
     const checkSession = async () => {
       const supabase = getSupabaseClient();
       if (!supabase) {
-        router.replace('/daftar');
+        router.replace("/daftar");
         return;
       }
 
@@ -25,7 +25,7 @@ export default function KoleksiPage() {
       if (!active) return;
 
       if (error || !data.session?.user) {
-        router.replace('/daftar');
+        router.replace("/daftar");
         return;
       }
 
@@ -40,7 +40,10 @@ export default function KoleksiPage() {
 
   if (!sessionChecked) {
     return (
-      <div className="flex min-h-[60vh] items-center justify-center text-[#686258]" aria-label="Memeriksa sesi">
+      <div
+        className="flex min-h-[60vh] items-center justify-center text-[#686258]"
+        aria-label="Memeriksa sesi"
+      >
         <Loader2 className="h-5 w-5 animate-spin" />
       </div>
     );

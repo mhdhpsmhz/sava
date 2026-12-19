@@ -1,10 +1,10 @@
-'use client';
+"use client";
 
-import { useEffect, useState, type ReactNode } from 'react';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { Toaster } from '@/components/ui/sonner';
-import { getSupabaseClient } from '@/lib/supabase';
-import { useSavaStore } from '@/store/sava-store';
+import { useEffect, useState, type ReactNode } from "react";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { Toaster } from "@/components/ui/sonner";
+import { getSupabaseClient } from "@/lib/supabase";
+import { useSavaStore } from "@/store/sava-store";
 
 function SupabaseAuthSync() {
   const syncFromSupabase = useSavaStore((s) => s.syncFromSupabase);
@@ -19,11 +19,16 @@ function SupabaseAuthSync() {
       }
     });
 
-    const { data: subscription } = supabase.auth.onAuthStateChange((event, session) => {
-      if ((event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED') && session?.user) {
-        void syncFromSupabase(session.user.id);
-      }
-    });
+    const { data: subscription } = supabase.auth.onAuthStateChange(
+      (event, session) => {
+        if (
+          (event === "SIGNED_IN" || event === "TOKEN_REFRESHED") &&
+          session?.user
+        ) {
+          void syncFromSupabase(session.user.id);
+        }
+      },
+    );
 
     return () => {
       subscription.subscription.unsubscribe();
@@ -43,7 +48,7 @@ export function Providers({ children }: { children: ReactNode }) {
             retry: 1,
           },
         },
-      })
+      }),
   );
 
   return (

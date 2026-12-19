@@ -1,5 +1,5 @@
-export type LinkType = 'web' | 'youtube';
-export type CardDensity = 'comfortable' | 'balanced' | 'compact';
+export type LinkType = "web" | "youtube";
+export type CardDensity = "comfortable" | "balanced" | "compact";
 
 export interface SavedLink {
   id: string;
@@ -39,8 +39,8 @@ export interface AppSettings {
   profileEmail: string;
 }
 
-export type LinkSortOption = 'newest' | 'oldest' | 'title-asc' | 'title-desc';
-export type LinkTypeFilter = 'all' | 'web' | 'youtube';
+export type LinkSortOption = "newest" | "oldest" | "title-asc" | "title-desc";
+export type LinkTypeFilter = "all" | "web" | "youtube";
 
 export interface LinkFilterState {
   query: string;
@@ -50,7 +50,12 @@ export interface LinkFilterState {
   sort: LinkSortOption;
 }
 
-export type CategorySortOption = 'newest' | 'oldest' | 'name-asc' | 'name-desc' | 'most-links';
+export type CategorySortOption =
+  | "newest"
+  | "oldest"
+  | "name-asc"
+  | "name-desc"
+  | "most-links";
 
 export interface CategoryFilterState {
   query: string;

@@ -1,36 +1,46 @@
-'use client';
+"use client";
 
-import { useMemo, useState, type CSSProperties } from 'react';
-import Link from 'next/link';
-import { CornerDownLeft, Hash, Search, X } from 'lucide-react';
-import { toast } from 'sonner';
-import { Input } from '@/components/ui/input';
-import { ConfirmDialog } from '@/components/confirm-dialog';
-import { canCreateTagFromQuery, filterTags, getContrastColor } from '@/lib/sava-logic';
-import { useLinksQuery, useSavaMutations, useTagsQuery } from '@/hooks/use-sava-queries';
-import { useSavaStore } from '@/store/sava-store';
-import type { Tag } from '@/lib/types';
+import { useMemo, useState, type CSSProperties } from "react";
+import Link from "next/link";
+import { CornerDownLeft, Hash, Search, X } from "lucide-react";
+import { toast } from "sonner";
+import { Input } from "@/components/ui/input";
+import { ConfirmDialog } from "@/components/confirm-dialog";
+import {
+  canCreateTagFromQuery,
+  filterTags,
+  getContrastColor,
+} from "@/lib/sava-logic";
+import {
+  useLinksQuery,
+  useSavaMutations,
+  useTagsQuery,
+} from "@/hooks/use-sava-queries";
+import { useSavaStore } from "@/store/sava-store";
+import type { Tag } from "@/lib/types";
 
 const TAG_SWATCHES = [
-  '#EAE3D5',
-  '#E7C6B9',
-  '#CFE0D8',
-  '#D3DCE8',
-  '#EAD9B7',
-  '#2C5248',
-  '#C83E2B',
-  '#2D4363',
-  '#1C1B18',
+  "#EAE3D5",
+  "#E7C6B9",
+  "#CFE0D8",
+  "#D3DCE8",
+  "#EAD9B7",
+  "#2C5248",
+  "#C83E2B",
+  "#2D4363",
+  "#1C1B18",
 ];
 
 export default function TagPage() {
   const { data: tags = [] } = useTagsQuery();
   const { data: links = [] } = useLinksQuery();
   const { addTagMutation, deleteTagMutation } = useSavaMutations();
-  const confirmBeforeDelete = useSavaStore((s) => s.settings.confirmBeforeDelete);
+  const confirmBeforeDelete = useSavaStore(
+    (s) => s.settings.confirmBeforeDelete,
+  );
 
-  const [query, setQuery] = useState('');
-  const [selectedColor, setSelectedColor] = useState('#EAE3D5');
+  const [query, setQuery] = useState("");
+  const [selectedColor, setSelectedColor] = useState("#EAE3D5");
   const [deletingTag, setDeletingTag] = useState<Tag | null>(null);
 
   const tagUsageMap = useMemo(() => {
@@ -44,14 +54,17 @@ export default function TagPage() {
   }, [links]);
 
   const visibleTags = useMemo(() => filterTags(tags, query), [tags, query]);
-  const canCreate = useMemo(() => canCreateTagFromQuery(tags, query), [tags, query]);
+  const canCreate = useMemo(
+    () => canCreateTagFromQuery(tags, query),
+    [tags, query],
+  );
 
   const handleKeyDown = async (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key !== 'Enter') return;
+    if (e.key !== "Enter") return;
     e.preventDefault();
     if (!canCreate) {
       if (query.trim()) {
-        toast.info('Tag sudah ada');
+        toast.info("Tag sudah ada");
       }
       return;
     }
@@ -60,13 +73,13 @@ export default function TagPage() {
       color: selectedColor,
     });
     toast.success(`Tag "${query.trim()}" dibuat`);
-    setQuery('');
+    setQuery("");
   };
 
   const handleDeleteRequest = (tag: Tag) => {
     if (!confirmBeforeDelete) {
       void deleteTagMutation.mutateAsync(tag.id);
-      toast.success('Tag dihapus');
+      toast.success("Tag dihapus");
       return;
     }
     setDeletingTag(tag);
@@ -75,7 +88,7 @@ export default function TagPage() {
   const confirmDelete = async () => {
     if (!deletingTag) return;
     await deleteTagMutation.mutateAsync(deletingTag.id);
-    toast.success('Tag dihapus');
+    toast.success("Tag dihapus");
     setDeletingTag(null);
   };
 
@@ -104,8 +117,8 @@ export default function TagPage() {
               aria-label="Cari atau tambah tag baru"
               className={
                 canCreate
-                  ? 'pl-9 pr-20 bg-[#F4EFE4]/60 border-[#D6CEBE] text-[#1C1B18]'
-                  : 'pl-9 pr-3 bg-[#F4EFE4]/60 border-[#D6CEBE] text-[#1C1B18]'
+                  ? "pl-9 pr-20 bg-[#F4EFE4]/60 border-[#D6CEBE] text-[#1C1B18]"
+                  : "pl-9 pr-3 bg-[#F4EFE4]/60 border-[#D6CEBE] text-[#1C1B18]"
               }
             />
             {canCreate && (
@@ -126,7 +139,8 @@ export default function TagPage() {
             />
             <div className="flex items-center gap-1.5 flex-wrap">
               {TAG_SWATCHES.map((swatch) => {
-                const active = selectedColor.toLowerCase() === swatch.toLowerCase();
+                const active =
+                  selectedColor.toLowerCase() === swatch.toLowerCase();
                 return (
                   <button
                     key={swatch}
@@ -136,8 +150,8 @@ export default function TagPage() {
                     style={{ backgroundColor: swatch }}
                     className={
                       active
-                        ? 'h-5 w-5 rounded-sm ring-2 ring-[#1C1B18] ring-offset-1 ring-offset-[#FDFBF7]'
-                        : 'h-5 w-5 rounded-sm border border-black/15'
+                        ? "h-5 w-5 rounded-sm ring-2 ring-[#1C1B18] ring-offset-1 ring-offset-[#FDFBF7]"
+                        : "h-5 w-5 rounded-sm border border-black/15"
                     }
                   />
                 );
@@ -158,11 +172,13 @@ export default function TagPage() {
               <div
                 key={tag.id}
                 data-testid="tag-chip"
-                style={{
-                  backgroundColor: tag.color,
-                  color: ink,
-                  '--ticket-tag-notch-x': `calc(100% - ${21 + String(count).length * 6.6 + 25}px)`,
-                } as CSSProperties}
+                style={
+                  {
+                    backgroundColor: tag.color,
+                    color: ink,
+                    "--ticket-tag-notch-x": `calc(100% - ${21 + String(count).length * 6.6 + 25}px)`,
+                  } as CSSProperties
+                }
                 className="ticket-tag-chip group isolate relative inline-flex w-fit items-center rounded-sm border border-black/12 shadow-2xs transition-transform duration-150 hover:-translate-y-0.5"
               >
                 <Link
@@ -197,7 +213,7 @@ export default function TagPage() {
             <Hash className="h-5 w-5 text-[#686258]" />
           </div>
           <p className="text-sm font-medium text-[#1C1B18]">
-            {tags.length === 0 ? 'Belum ada tag' : 'Tidak ada tag yang cocok'}
+            {tags.length === 0 ? "Belum ada tag" : "Tidak ada tag yang cocok"}
           </p>
         </div>
       )}
@@ -208,7 +224,7 @@ export default function TagPage() {
           if (!val) setDeletingTag(null);
         }}
         title="Hapus Tag"
-        description={`Tag "${deletingTag?.name ?? ''}" akan dihapus dari semua tautan terkait.`}
+        description={`Tag "${deletingTag?.name ?? ""}" akan dihapus dari semua tautan terkait.`}
         onConfirm={() => void confirmDelete()}
       />
     </div>

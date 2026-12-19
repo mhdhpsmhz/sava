@@ -232,107 +232,124 @@ export function CollectionView({
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
-
-            <Select
-              value={filter.type}
-              onValueChange={(val) =>
-                setFilter((f) => ({
-                  ...f,
-                  type: (val ?? "all") as LinkTypeFilter,
-                }))
-              }
-            >
-              <SelectTrigger
-                aria-label="Filter tipe tautan"
-                className="bg-[#F4EFE4]/60 border-[#D6CEBE]"
-              >
-                <SelectValue placeholder="Tipe" />
-              </SelectTrigger>
-              <SelectContent className="bg-[#FDFBF7] border-[#DCD4C4]">
-                <SelectItem value="all">Semua Tipe</SelectItem>
-                <SelectItem value="web">Artikel Web</SelectItem>
-                <SelectItem value="youtube">YouTube</SelectItem>
-              </SelectContent>
-            </Select>
-
-            {!lockedCategoryId && (
-              <Select
-                items={[
-                  { value: 'all', label: 'Semua Kategori' },
-                  ...categories.map((cat) => ({ value: cat.id, label: cat.name })),
-                ]}
-                value={filter.categoryId}
-                onValueChange={(val) =>
-                  setFilter((f) => ({ ...f, categoryId: val ?? "all" }))
-                }
-              >
-                <SelectTrigger
-                  aria-label="Filter kategori"
-                  className="bg-[#F4EFE4]/60 border-[#D6CEBE]"
+                <Select
+                  value={filter.type}
+                  onValueChange={(val) =>
+                    setFilter((f) => ({
+                      ...f,
+                      type: (val ?? "all") as LinkTypeFilter,
+                    }))
+                  }
                 >
-                  <SelectValue placeholder="Kategori" />
-                </SelectTrigger>
-                <SelectContent className="bg-[#FDFBF7] border-[#DCD4C4]">
-                  <SelectItem value="all" label="Semua Kategori">Semua Kategori</SelectItem>
-                  {categories.map((cat) => (
-                    <SelectItem key={cat.id} value={cat.id} label={cat.name}>
-                      {cat.name}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            )}
+                  <SelectTrigger
+                    aria-label="Filter tipe tautan"
+                    className="bg-[#F4EFE4]/60 border-[#D6CEBE]"
+                  >
+                    <SelectValue placeholder="Tipe" />
+                  </SelectTrigger>
+                  <SelectContent className="bg-[#FDFBF7] border-[#DCD4C4]">
+                    <SelectItem value="all">Semua Tipe</SelectItem>
+                    <SelectItem value="web">Artikel Web</SelectItem>
+                    <SelectItem value="youtube">YouTube</SelectItem>
+                  </SelectContent>
+                </Select>
 
-            {!lockedTagId && (
-              <Select
-                items={[
-                  { value: 'all', label: 'Semua Tag' },
-                  ...tags.map((tag) => ({ value: tag.id, label: tag.name })),
-                ]}
-                value={filter.tagId}
-                onValueChange={(val) =>
-                  setFilter((f) => ({ ...f, tagId: val ?? "all" }))
-                }
-              >
-                <SelectTrigger
-                  aria-label="Filter tag"
-                  className="bg-[#F4EFE4]/60 border-[#D6CEBE]"
+                {!lockedCategoryId && (
+                  <Select
+                    items={[
+                      { value: "all", label: "Semua Kategori" },
+                      ...categories.map((cat) => ({
+                        value: cat.id,
+                        label: cat.name,
+                      })),
+                    ]}
+                    value={filter.categoryId}
+                    onValueChange={(val) =>
+                      setFilter((f) => ({ ...f, categoryId: val ?? "all" }))
+                    }
+                  >
+                    <SelectTrigger
+                      aria-label="Filter kategori"
+                      className="bg-[#F4EFE4]/60 border-[#D6CEBE]"
+                    >
+                      <SelectValue placeholder="Kategori" />
+                    </SelectTrigger>
+                    <SelectContent className="bg-[#FDFBF7] border-[#DCD4C4]">
+                      <SelectItem value="all" label="Semua Kategori">
+                        Semua Kategori
+                      </SelectItem>
+                      {categories.map((cat) => (
+                        <SelectItem
+                          key={cat.id}
+                          value={cat.id}
+                          label={cat.name}
+                        >
+                          {cat.name}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                )}
+
+                {!lockedTagId && (
+                  <Select
+                    items={[
+                      { value: "all", label: "Semua Tag" },
+                      ...tags.map((tag) => ({
+                        value: tag.id,
+                        label: tag.name,
+                      })),
+                    ]}
+                    value={filter.tagId}
+                    onValueChange={(val) =>
+                      setFilter((f) => ({ ...f, tagId: val ?? "all" }))
+                    }
+                  >
+                    <SelectTrigger
+                      aria-label="Filter tag"
+                      className="bg-[#F4EFE4]/60 border-[#D6CEBE]"
+                    >
+                      <SelectValue placeholder="Tag" />
+                    </SelectTrigger>
+                    <SelectContent className="bg-[#FDFBF7] border-[#DCD4C4]">
+                      <SelectItem value="all" label="Semua Tag">
+                        Semua Tag
+                      </SelectItem>
+                      {tags.map((tag) => (
+                        <SelectItem
+                          key={tag.id}
+                          value={tag.id}
+                          label={tag.name}
+                        >
+                          {tag.name}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                )}
+
+                <Select
+                  value={filter.sort}
+                  onValueChange={(val) =>
+                    setFilter((f) => ({
+                      ...f,
+                      sort: (val ?? "newest") as LinkSortOption,
+                    }))
+                  }
                 >
-                  <SelectValue placeholder="Tag" />
-                </SelectTrigger>
-                <SelectContent className="bg-[#FDFBF7] border-[#DCD4C4]">
-                  <SelectItem value="all" label="Semua Tag">Semua Tag</SelectItem>
-                  {tags.map((tag) => (
-                    <SelectItem key={tag.id} value={tag.id} label={tag.name}>
-                      {tag.name}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            )}
-
-            <Select
-              value={filter.sort}
-              onValueChange={(val) =>
-                setFilter((f) => ({
-                  ...f,
-                  sort: (val ?? "newest") as LinkSortOption,
-                }))
-              }
-            >
-              <SelectTrigger
-                aria-label="Urutkan tautan"
-                className="bg-[#F4EFE4]/60 border-[#D6CEBE]"
-              >
-                <SelectValue placeholder="Urutkan" />
-              </SelectTrigger>
-              <SelectContent className="bg-[#FDFBF7] border-[#DCD4C4]">
-                <SelectItem value="newest">Terbaru</SelectItem>
-                <SelectItem value="oldest">Terlama</SelectItem>
-                <SelectItem value="title-asc">Judul A-Z</SelectItem>
-                <SelectItem value="title-desc">Judul Z-A</SelectItem>
-              </SelectContent>
-            </Select>
+                  <SelectTrigger
+                    aria-label="Urutkan tautan"
+                    className="bg-[#F4EFE4]/60 border-[#D6CEBE]"
+                  >
+                    <SelectValue placeholder="Urutkan" />
+                  </SelectTrigger>
+                  <SelectContent className="bg-[#FDFBF7] border-[#DCD4C4]">
+                    <SelectItem value="newest">Terbaru</SelectItem>
+                    <SelectItem value="oldest">Terlama</SelectItem>
+                    <SelectItem value="title-asc">Judul A-Z</SelectItem>
+                    <SelectItem value="title-desc">Judul Z-A</SelectItem>
+                  </SelectContent>
+                </Select>
               </div>
             </div>
           </div>

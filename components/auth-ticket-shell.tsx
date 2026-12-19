@@ -1,9 +1,9 @@
-'use client';
+"use client";
 
-import { useEffect, useRef, type ReactNode } from 'react';
-import Link from 'next/link';
-import gsap from 'gsap';
-import { ShieldCheck } from 'lucide-react';
+import { useEffect, useRef, type ReactNode } from "react";
+import Link from "next/link";
+import gsap from "gsap";
+import { ShieldCheck } from "lucide-react";
 
 interface AuthTicketShellProps {
   title: string;
@@ -23,12 +23,18 @@ export function AuthTicketShell({
   useEffect(() => {
     const el = cardRef.current;
     if (!el) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const ctx = gsap.context(() => {
       gsap.fromTo(
         el,
         { opacity: 0, y: 14 },
-        { opacity: 1, y: 0, duration: 0.34, ease: 'power2.out', clearProps: 'transform' }
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.34,
+          ease: "power2.out",
+          clearProps: "transform",
+        },
       );
     }, cardRef);
     return () => ctx.revert();

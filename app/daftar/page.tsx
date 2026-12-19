@@ -1,19 +1,19 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import Link from 'next/link';
-import { useRouter } from 'next/navigation';
-import { useForm } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { Eye, EyeOff, Loader2, UserPlus } from 'lucide-react';
-import { toast } from 'sonner';
-import { AuthTicketShell } from '@/components/auth-ticket-shell';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { registerSchema, type RegisterFormValues } from '@/lib/schemas';
-import { formatSupabaseAuthError, getSupabaseClient } from '@/lib/supabase';
-import { useSavaStore } from '@/store/sava-store';
+import { useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { Eye, EyeOff, Loader2, UserPlus } from "lucide-react";
+import { toast } from "sonner";
+import { AuthTicketShell } from "@/components/auth-ticket-shell";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { registerSchema, type RegisterFormValues } from "@/lib/schemas";
+import { formatSupabaseAuthError, getSupabaseClient } from "@/lib/supabase";
+import { useSavaStore } from "@/store/sava-store";
 
 export default function DaftarPage() {
   const router = useRouter();
@@ -23,22 +23,24 @@ export default function DaftarPage() {
   const form = useForm<RegisterFormValues>({
     resolver: zodResolver(registerSchema),
     defaultValues: {
-      fullName: '',
-      email: '',
-      password: '',
-      confirmPassword: '',
+      fullName: "",
+      email: "",
+      password: "",
+      confirmPassword: "",
     },
   });
 
   const onSubmit = async (values: RegisterFormValues) => {
     const supabase = getSupabaseClient();
     if (!supabase) {
-      toast.error('Konfigurasi Supabase belum tersedia');
+      toast.error("Konfigurasi Supabase belum tersedia");
       return;
     }
 
     const emailRedirectTo =
-      typeof window !== 'undefined' ? `${window.location.origin}/auth/callback` : undefined;
+      typeof window !== "undefined"
+        ? `${window.location.origin}/auth/callback`
+        : undefined;
 
     const { data, error } = await supabase.auth.signUp({
       email: values.email.trim(),
@@ -58,13 +60,15 @@ export default function DaftarPage() {
 
     if (data.session && data.user) {
       await syncFromSupabase(data.user.id);
-      toast.success('Akun berhasil dibuat');
-      router.push('/');
+      toast.success("Akun berhasil dibuat");
+      router.push("/");
       return;
     }
 
-    toast.success('Pendaftaran berhasil');
-    router.push(`/verifikasi-email?email=${encodeURIComponent(values.email.trim())}`);
+    toast.success("Pendaftaran berhasil");
+    router.push(
+      `/verifikasi-email?email=${encodeURIComponent(values.email.trim())}`,
+    );
   };
 
   return (
@@ -89,10 +93,12 @@ export default function DaftarPage() {
             autoComplete="name"
             placeholder="Nama Anda"
             className="bg-[#F4EFE4]/60 border-[#D6CEBE]"
-            {...form.register('fullName')}
+            {...form.register("fullName")}
           />
           {form.formState.errors.fullName && (
-            <p className="text-xs text-[#B93829]">{form.formState.errors.fullName.message}</p>
+            <p className="text-xs text-[#B93829]">
+              {form.formState.errors.fullName.message}
+            </p>
           )}
         </div>
 
@@ -104,10 +110,12 @@ export default function DaftarPage() {
             autoComplete="email"
             placeholder="nama@domain.com"
             className="bg-[#F4EFE4]/60 border-[#D6CEBE]"
-            {...form.register('email')}
+            {...form.register("email")}
           />
           {form.formState.errors.email && (
-            <p className="text-xs text-[#B93829]">{form.formState.errors.email.message}</p>
+            <p className="text-xs text-[#B93829]">
+              {form.formState.errors.email.message}
+            </p>
           )}
         </div>
 
@@ -116,23 +124,31 @@ export default function DaftarPage() {
           <div className="relative">
             <Input
               id="reg-password"
-              type={showPassword ? 'text' : 'password'}
+              type={showPassword ? "text" : "password"}
               autoComplete="new-password"
               placeholder="Minimal 6 karakter"
               className="pr-10 bg-[#F4EFE4]/60 border-[#D6CEBE]"
-              {...form.register('password')}
+              {...form.register("password")}
             />
             <button
               type="button"
-              aria-label={showPassword ? 'Sembunyikan kata sandi' : 'Lihat kata sandi'}
+              aria-label={
+                showPassword ? "Sembunyikan kata sandi" : "Lihat kata sandi"
+              }
               onClick={() => setShowPassword((v) => !v)}
               className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#686258] hover:text-[#1C1B18]"
             >
-              {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+              {showPassword ? (
+                <EyeOff className="h-4 w-4" />
+              ) : (
+                <Eye className="h-4 w-4" />
+              )}
             </button>
           </div>
           {form.formState.errors.password && (
-            <p className="text-xs text-[#B93829]">{form.formState.errors.password.message}</p>
+            <p className="text-xs text-[#B93829]">
+              {form.formState.errors.password.message}
+            </p>
           )}
         </div>
 
@@ -140,11 +156,11 @@ export default function DaftarPage() {
           <Label htmlFor="reg-confirm-password">Konfirmasi Kata Sandi</Label>
           <Input
             id="reg-confirm-password"
-            type={showPassword ? 'text' : 'password'}
+            type={showPassword ? "text" : "password"}
             autoComplete="new-password"
             placeholder="Ulangi kata sandi"
             className="bg-[#F4EFE4]/60 border-[#D6CEBE]"
-            {...form.register('confirmPassword')}
+            {...form.register("confirmPassword")}
           />
           {form.formState.errors.confirmPassword && (
             <p className="text-xs text-[#B93829]">
@@ -167,7 +183,7 @@ export default function DaftarPage() {
         </Button>
 
         <div className="pt-1 text-center text-xs text-[#686258]">
-          Sudah punya akun?{' '}
+          Sudah punya akun?{" "}
           <Link
             href="/login"
             className="font-medium text-[#1C1B18] underline underline-offset-4"

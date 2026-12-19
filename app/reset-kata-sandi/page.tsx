@@ -1,18 +1,21 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import Link from 'next/link';
-import { useRouter } from 'next/navigation';
-import { useForm } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { Eye, EyeOff, KeyRound, Loader2 } from 'lucide-react';
-import { toast } from 'sonner';
-import { AuthTicketShell } from '@/components/auth-ticket-shell';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { resetPasswordSchema, type ResetPasswordFormValues } from '@/lib/schemas';
-import { formatSupabaseAuthError, getSupabaseClient } from '@/lib/supabase';
+import { useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { Eye, EyeOff, KeyRound, Loader2 } from "lucide-react";
+import { toast } from "sonner";
+import { AuthTicketShell } from "@/components/auth-ticket-shell";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import {
+  resetPasswordSchema,
+  type ResetPasswordFormValues,
+} from "@/lib/schemas";
+import { formatSupabaseAuthError, getSupabaseClient } from "@/lib/supabase";
 
 export default function ResetKataSandiPage() {
   const router = useRouter();
@@ -21,15 +24,15 @@ export default function ResetKataSandiPage() {
   const form = useForm<ResetPasswordFormValues>({
     resolver: zodResolver(resetPasswordSchema),
     defaultValues: {
-      password: '',
-      confirmPassword: '',
+      password: "",
+      confirmPassword: "",
     },
   });
 
   const onSubmit = async (values: ResetPasswordFormValues) => {
     const supabase = getSupabaseClient();
     if (!supabase) {
-      toast.error('Konfigurasi Supabase belum tersedia');
+      toast.error("Konfigurasi Supabase belum tersedia");
       return;
     }
 
@@ -42,8 +45,8 @@ export default function ResetKataSandiPage() {
       return;
     }
 
-    toast.success('Kata sandi diperbarui');
-    router.push('/');
+    toast.success("Kata sandi diperbarui");
+    router.push("/");
   };
 
   return (
@@ -65,23 +68,31 @@ export default function ResetKataSandiPage() {
           <div className="relative">
             <Input
               id="reset-password"
-              type={showPassword ? 'text' : 'password'}
+              type={showPassword ? "text" : "password"}
               autoComplete="new-password"
               placeholder="Minimal 6 karakter"
               className="pr-10 bg-[#F4EFE4]/60 border-[#D6CEBE]"
-              {...form.register('password')}
+              {...form.register("password")}
             />
             <button
               type="button"
-              aria-label={showPassword ? 'Sembunyikan kata sandi' : 'Lihat kata sandi'}
+              aria-label={
+                showPassword ? "Sembunyikan kata sandi" : "Lihat kata sandi"
+              }
               onClick={() => setShowPassword((v) => !v)}
               className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#686258] hover:text-[#1C1B18]"
             >
-              {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+              {showPassword ? (
+                <EyeOff className="h-4 w-4" />
+              ) : (
+                <Eye className="h-4 w-4" />
+              )}
             </button>
           </div>
           {form.formState.errors.password && (
-            <p className="text-xs text-[#B93829]">{form.formState.errors.password.message}</p>
+            <p className="text-xs text-[#B93829]">
+              {form.formState.errors.password.message}
+            </p>
           )}
         </div>
 
@@ -89,11 +100,11 @@ export default function ResetKataSandiPage() {
           <Label htmlFor="reset-confirm-password">Konfirmasi Kata Sandi</Label>
           <Input
             id="reset-confirm-password"
-            type={showPassword ? 'text' : 'password'}
+            type={showPassword ? "text" : "password"}
             autoComplete="new-password"
             placeholder="Ulangi kata sandi baru"
             className="bg-[#F4EFE4]/60 border-[#D6CEBE]"
-            {...form.register('confirmPassword')}
+            {...form.register("confirmPassword")}
           />
           {form.formState.errors.confirmPassword && (
             <p className="text-xs text-[#B93829]">

@@ -8,14 +8,14 @@ const nextConfig = {
   images: {
     remotePatterns: [
       {
-        protocol: 'https',
-        hostname: 'picsum.photos',
-        port: '',
-        pathname: '/**',
+        protocol: "https",
+        hostname: "picsum.photos",
+        port: "",
+        pathname: "/**",
       },
     ],
   },
-  output: 'standalone',
+  output: "standalone",
   // Keep Turbopack rooted in this app when a parent folder has another lockfile.
   turbopack: {
     root: process.cwd(),

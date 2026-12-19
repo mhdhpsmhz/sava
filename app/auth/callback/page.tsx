@@ -1,14 +1,14 @@
-'use client';
+"use client";
 
-import { Suspense, useEffect, useState } from 'react';
-import Link from 'next/link';
-import { useRouter, useSearchParams } from 'next/navigation';
-import type { EmailOtpType } from '@supabase/supabase-js';
-import { Loader2 } from 'lucide-react';
-import { AuthTicketShell } from '@/components/auth-ticket-shell';
-import { buttonVariants } from '@/components/ui/button';
-import { getSupabaseClient } from '@/lib/supabase';
-import { useSavaStore } from '@/store/sava-store';
+import { Suspense, useEffect, useState } from "react";
+import Link from "next/link";
+import { useRouter, useSearchParams } from "next/navigation";
+import type { EmailOtpType } from "@supabase/supabase-js";
+import { Loader2 } from "lucide-react";
+import { AuthTicketShell } from "@/components/auth-ticket-shell";
+import { buttonVariants } from "@/components/ui/button";
+import { getSupabaseClient } from "@/lib/supabase";
+import { useSavaStore } from "@/store/sava-store";
 
 function AuthCallbackContent() {
   const router = useRouter();
@@ -16,14 +16,15 @@ function AuthCallbackContent() {
   const syncFromSupabase = useSavaStore((s) => s.syncFromSupabase);
   const [asyncError, setAsyncError] = useState<string | null>(null);
 
-  const errorDesc = searchParams.get('error_description');
-  const code = searchParams.get('code');
-  const tokenHash = searchParams.get('token_hash');
-  const otpType = searchParams.get('type');
-  const requestedNextPath = searchParams.get('next') ?? '/';
-  const nextPath = requestedNextPath.startsWith('/') && !requestedNextPath.startsWith('//')
-    ? requestedNextPath
-    : '/';
+  const errorDesc = searchParams.get("error_description");
+  const code = searchParams.get("code");
+  const tokenHash = searchParams.get("token_hash");
+  const otpType = searchParams.get("type");
+  const requestedNextPath = searchParams.get("next") ?? "/";
+  const nextPath =
+    requestedNextPath.startsWith("/") && !requestedNextPath.startsWith("//")
+      ? requestedNextPath
+      : "/";
   const displayError = errorDesc || asyncError;
 
   useEffect(() => {
@@ -31,7 +32,7 @@ function AuthCallbackContent() {
 
     const supabase = getSupabaseClient();
     if (!supabase) {
-      router.replace('/');
+      router.replace("/");
       return;
     }
 
@@ -40,7 +41,8 @@ function AuthCallbackContent() {
         let userId: string | undefined;
 
         if (code) {
-          const { data, error } = await supabase.auth.exchangeCodeForSession(code);
+          const { data, error } =
+            await supabase.auth.exchangeCodeForSession(code);
           if (error) throw error;
           userId = data.user?.id;
         } else if (tokenHash && otpType) {
@@ -55,14 +57,20 @@ function AuthCallbackContent() {
           if (error) throw error;
           userId = data.session?.user.id;
           if (!userId) {
-            throw new Error('Tautan autentikasi tidak lengkap atau sudah kedaluwarsa.');
+            throw new Error(
+              "Tautan autentikasi tidak lengkap atau sudah kedaluwarsa.",
+            );
           }
         }
 
         if (userId) await syncFromSupabase(userId);
         router.replace(nextPath);
       } catch (error) {
-        setAsyncError(error instanceof Error ? error.message : 'Tautan autentikasi tidak dapat diproses.');
+        setAsyncError(
+          error instanceof Error
+            ? error.message
+            : "Tautan autentikasi tidak dapat diproses.",
+        );
       }
     };
 
@@ -77,7 +85,7 @@ function AuthCallbackContent() {
           <Link
             href="/login"
             className={buttonVariants({
-              className: 'w-full bg-[#1C1B18] text-[#FDFBF7]',
+              className: "w-full bg-[#1C1B18] text-[#FDFBF7]",
             })}
           >
             Kembali ke Masuk

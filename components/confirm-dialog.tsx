@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import {
   AlertDialog,
@@ -9,7 +9,7 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-} from '@/components/ui/alert-dialog';
+} from "@/components/ui/alert-dialog";
 
 interface ConfirmDialogProps {
   open: boolean;
@@ -26,8 +26,8 @@ export function ConfirmDialog({
   onOpenChange,
   title,
   description,
-  confirmLabel = 'Hapus',
-  cancelLabel = 'Batal',
+  confirmLabel = "Hapus",
+  cancelLabel = "Batal",
   onConfirm,
 }: ConfirmDialogProps) {
   return (
@@ -38,7 +38,9 @@ export function ConfirmDialog({
         <span aria-hidden="true" className="ticket-corner-bl" />
         <span aria-hidden="true" className="ticket-corner-br" />
         <AlertDialogHeader>
-          <AlertDialogTitle className="font-semibold text-[#1C1B18]">{title}</AlertDialogTitle>
+          <AlertDialogTitle className="font-semibold text-[#1C1B18]">
+            {title}
+          </AlertDialogTitle>
           <AlertDialogDescription className="text-[#686258] text-sm">
             {description}
           </AlertDialogDescription>

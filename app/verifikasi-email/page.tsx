@@ -1,17 +1,17 @@
-'use client';
+"use client";
 
-import { Suspense, useState } from 'react';
-import Link from 'next/link';
-import { useSearchParams } from 'next/navigation';
-import { Loader2, MailCheck, RefreshCw } from 'lucide-react';
-import { toast } from 'sonner';
-import { AuthTicketShell } from '@/components/auth-ticket-shell';
-import { Button, buttonVariants } from '@/components/ui/button';
-import { formatSupabaseAuthError, getSupabaseClient } from '@/lib/supabase';
+import { Suspense, useState } from "react";
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+import { Loader2, MailCheck, RefreshCw } from "lucide-react";
+import { toast } from "sonner";
+import { AuthTicketShell } from "@/components/auth-ticket-shell";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { formatSupabaseAuthError, getSupabaseClient } from "@/lib/supabase";
 
 function VerifikasiEmailContent() {
   const searchParams = useSearchParams();
-  const email = searchParams.get('email') ?? '';
+  const email = searchParams.get("email") ?? "";
   const [resending, setResending] = useState(false);
 
   const handleResend = async () => {
@@ -21,14 +21,14 @@ function VerifikasiEmailContent() {
     setResending(true);
     try {
       const { error } = await supabase.auth.resend({
-        type: 'signup',
+        type: "signup",
         email,
       });
       if (error) {
         toast.error(formatSupabaseAuthError(error.message));
         return;
       }
-      toast.success('Email verifikasi dikirim ulang');
+      toast.success("Email verifikasi dikirim ulang");
     } finally {
       setResending(false);
     }
@@ -52,7 +52,11 @@ function VerifikasiEmailContent() {
           <MailCheck className="h-5 w-5 text-[#2C5248] shrink-0 mt-0.5" />
           <div className="space-y-1 text-sm text-[#1C1B18]">
             <p className="font-medium">Periksa kotak masuk Anda</p>
-            {email && <p className="font-mono text-xs text-[#686258] break-all">{email}</p>}
+            {email && (
+              <p className="font-mono text-xs text-[#686258] break-all">
+                {email}
+              </p>
+            )}
           </div>
         </div>
 
@@ -77,7 +81,8 @@ function VerifikasiEmailContent() {
           <Link
             href="/login"
             className={buttonVariants({
-              className: 'flex-1 bg-[#1C1B18] hover:bg-[#33312B] text-[#FDFBF7]',
+              className:
+                "flex-1 bg-[#1C1B18] hover:bg-[#33312B] text-[#FDFBF7]",
             })}
           >
             Lanjut ke Masuk

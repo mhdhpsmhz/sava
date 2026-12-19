@@ -1,48 +1,57 @@
-'use client';
+"use client";
 
-import { use, useEffect, useMemo, useState } from 'react';
-import Link from 'next/link';
-import { useRouter } from 'next/navigation';
-import { useForm } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { Icon } from '@iconify/react';
-import { ArrowLeft, Pencil, Trash2 } from 'lucide-react';
-import { toast } from 'sonner';
-import { Button, buttonVariants } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
+import { use, useEffect, useMemo, useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { Icon } from "@iconify/react";
+import { ArrowLeft, Pencil, Trash2 } from "lucide-react";
+import { toast } from "sonner";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import {
   Dialog,
   DialogContent,
   DialogHeader,
   DialogTitle,
-} from '@/components/ui/dialog';
-import { IconifyPicker } from '@/components/iconify-picker';
-import { ConfirmDialog } from '@/components/confirm-dialog';
-import { CollectionView } from '@/components/collection-view';
-import { categoryFormSchema, type CategoryFormValues } from '@/lib/schemas';
-import { getContrastColor } from '@/lib/sava-logic';
-import { useCategoriesQuery, useSavaMutations } from '@/hooks/use-sava-queries';
-import { useSavaStore } from '@/store/sava-store';
+} from "@/components/ui/dialog";
+import { IconifyPicker } from "@/components/iconify-picker";
+import { ConfirmDialog } from "@/components/confirm-dialog";
+import { CollectionView } from "@/components/collection-view";
+import { categoryFormSchema, type CategoryFormValues } from "@/lib/schemas";
+import { getContrastColor } from "@/lib/sava-logic";
+import { useCategoriesQuery, useSavaMutations } from "@/hooks/use-sava-queries";
+import { useSavaStore } from "@/store/sava-store";
 
-export default function CategoryDetailPage({ params }: { params: Promise<{ id: string }> }) {
+export default function CategoryDetailPage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
   const { id } = use(params);
   const router = useRouter();
   const { data: categories = [] } = useCategoriesQuery();
   const { updateCategoryMutation, deleteCategoryMutation } = useSavaMutations();
-  const confirmBeforeDelete = useSavaStore((s) => s.settings.confirmBeforeDelete);
+  const confirmBeforeDelete = useSavaStore(
+    (s) => s.settings.confirmBeforeDelete,
+  );
 
   const [editOpen, setEditOpen] = useState(false);
   const [deleteOpen, setDeleteOpen] = useState(false);
 
-  const category = useMemo(() => categories.find((c) => c.id === id), [categories, id]);
+  const category = useMemo(
+    () => categories.find((c) => c.id === id),
+    [categories, id],
+  );
 
   const form = useForm<CategoryFormValues>({
     resolver: zodResolver(categoryFormSchema),
     defaultValues: {
-      name: '',
-      icon: 'lucide:folder',
-      color: '#EAE3D5',
+      name: "",
+      icon: "lucide:folder",
+      color: "#EAE3D5",
     },
   });
 
@@ -62,12 +71,14 @@ export default function CategoryDetailPage({ params }: { params: Promise<{ id: s
   if (!category) {
     return (
       <div className="ticket-surface rounded-lg border border-dashed border-[#D6CEBE] py-16 px-6 text-center space-y-4">
-        <p className="text-base font-medium text-[#1C1B18]">Kategori tidak ditemukan</p>
+        <p className="text-base font-medium text-[#1C1B18]">
+          Kategori tidak ditemukan
+        </p>
         <Link
           href="/kategori"
           className={buttonVariants({
-            variant: 'outline',
-            className: 'border-[#D6CEBE]',
+            variant: "outline",
+            className: "border-[#D6CEBE]",
           })}
         >
           <ArrowLeft className="h-4 w-4 mr-1.5" />
@@ -78,22 +89,22 @@ export default function CategoryDetailPage({ params }: { params: Promise<{ id: s
   }
 
   const ink = getContrastColor(category.color);
-  const watchedIcon = form.watch('icon');
-  const watchedColor = form.watch('color');
+  const watchedIcon = form.watch("icon");
+  const watchedColor = form.watch("color");
 
   const handleSaveEdit = async (values: CategoryFormValues) => {
     await updateCategoryMutation.mutateAsync({
       id: category.id,
       ...values,
     });
-    toast.success('Kategori diperbarui');
+    toast.success("Kategori diperbarui");
     setEditOpen(false);
   };
 
   const handleDelete = async () => {
     await deleteCategoryMutation.mutateAsync(category.id);
-    toast.success('Kategori dihapus');
-    router.push('/kategori');
+    toast.success("Kategori dihapus");
+    router.push("/kategori");
   };
 
   return (
@@ -102,8 +113,9 @@ export default function CategoryDetailPage({ params }: { params: Promise<{ id: s
         <Link
           href="/kategori"
           className={buttonVariants({
-            variant: 'ghost',
-            className: 'text-[#686258] hover:text-[#1C1B18] hover:bg-[#EBE5D8] -ml-2',
+            variant: "ghost",
+            className:
+              "text-[#686258] hover:text-[#1C1B18] hover:bg-[#EBE5D8] -ml-2",
           })}
         >
           <ArrowLeft className="h-4 w-4 mr-1.5" />
@@ -158,7 +170,9 @@ export default function CategoryDetailPage({ params }: { params: Promise<{ id: s
       <Dialog open={editOpen} onOpenChange={setEditOpen}>
         <DialogContent className="category-edit-dialog-card ticket-cutout-horizontal overflow-hidden bg-[#FDFBF7] border border-[#DCD4C4] text-[#1C1B18] ring-0 sm:max-w-md">
           <DialogHeader>
-            <DialogTitle className="font-sans text-xl">Edit Kategori</DialogTitle>
+            <DialogTitle className="font-sans text-xl">
+              Edit Kategori
+            </DialogTitle>
           </DialogHeader>
           <form onSubmit={form.handleSubmit(handleSaveEdit)} className="pt-1">
             <div className="space-y-4 pb-4">
@@ -167,10 +181,12 @@ export default function CategoryDetailPage({ params }: { params: Promise<{ id: s
                 <Input
                   id="edit-cat-name"
                   className="bg-[#F4EFE4]/60 border-[#D6CEBE]"
-                  {...form.register('name')}
+                  {...form.register("name")}
                 />
                 {form.formState.errors.name && (
-                  <p className="text-xs text-[#B93829]">{form.formState.errors.name.message}</p>
+                  <p className="text-xs text-[#B93829]">
+                    {form.formState.errors.name.message}
+                  </p>
                 )}
               </div>
 
@@ -178,7 +194,9 @@ export default function CategoryDetailPage({ params }: { params: Promise<{ id: s
                 <Label>Ikon Iconify</Label>
                 <IconifyPicker
                   value={watchedIcon}
-                  onChange={(iconName) => form.setValue('icon', iconName, { shouldValidate: true })}
+                  onChange={(iconName) =>
+                    form.setValue("icon", iconName, { shouldValidate: true })
+                  }
                 />
               </div>
 
@@ -188,13 +206,21 @@ export default function CategoryDetailPage({ params }: { params: Promise<{ id: s
                   <input
                     type="color"
                     value={watchedColor}
-                    onChange={(e) => form.setValue('color', e.target.value, { shouldValidate: true })}
+                    onChange={(e) =>
+                      form.setValue("color", e.target.value, {
+                        shouldValidate: true,
+                      })
+                    }
                     className="h-9 w-10 cursor-pointer rounded-sm border border-[#D6CEBE] bg-transparent p-0.5 shrink-0"
                   />
                   <Input
                     id="edit-cat-color"
                     value={watchedColor}
-                    onChange={(e) => form.setValue('color', e.target.value, { shouldValidate: true })}
+                    onChange={(e) =>
+                      form.setValue("color", e.target.value, {
+                        shouldValidate: true,
+                      })
+                    }
                     className="font-mono text-xs bg-[#F4EFE4]/60 border-[#D6CEBE]"
                   />
                 </div>
@@ -211,7 +237,11 @@ export default function CategoryDetailPage({ params }: { params: Promise<{ id: s
             </div>
 
             <div className="flex justify-end gap-2 pt-3">
-              <Button type="button" variant="ghost" onClick={() => setEditOpen(false)}>
+              <Button
+                type="button"
+                variant="ghost"
+                onClick={() => setEditOpen(false)}
+              >
                 Batal
               </Button>
               <Button type="submit" className="bg-[#1C1B18] text-[#FDFBF7]">
