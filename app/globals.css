@@ -1,0 +1,348 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+}
+
+:root {
+  --background: #f4efe4;
+  --foreground: #1c1b18;
+  --card: #fdfbf7;
+  --card-foreground: #1c1b18;
+  --popover: #fdfbf7;
+  --popover-foreground: #1c1b18;
+  --primary: #1c1b18;
+  --primary-foreground: #fdfbf7;
+  --secondary: #eae3d5;
+  --secondary-foreground: #1c1b18;
+  --muted: #ebe5d8;
+  --muted-foreground: #686258;
+  --accent: #e7dfd0;
+  --accent-foreground: #1c1b18;
+  --destructive: #b93829;
+  --destructive-foreground: #fdfbf7;
+  --border: #dcd4c4;
+  --input: #d6cebe;
+  --ring: #1c1b18;
+  --radius: 0.5rem;
+}
+
+/* Hide scrollbars across the entire web application without exception */
+*,
+*::before,
+*::after {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+
+*::-webkit-scrollbar,
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+html,
+body {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+  background-color: #f4efe4;
+  color: #1c1b18;
+}
+
+.paper-canvas {
+  background-color: #f4efe4;
+  background-image:
+    radial-gradient(rgba(28, 27, 24, 0.03) 1px, transparent 0),
+    radial-gradient(rgba(140, 125, 100, 0.035) 1px, transparent 0);
+  background-size: 24px 24px, 13px 13px;
+  background-position: 0 0, 7px 9px;
+}
+
+.ticket-surface {
+  background-color: #fdfbf7;
+  box-shadow:
+    0 1px 2px rgba(28, 27, 24, 0.05),
+    0 6px 18px -8px rgba(28, 27, 24, 0.09);
+}
+
+.ticket-cutout-horizontal {
+  --ticket-notch-y: 50%;
+  --ticket-notch-radius: 10px;
+  mask-image:
+    radial-gradient(
+      circle var(--ticket-notch-radius) at 0 var(--ticket-notch-y),
+      transparent calc(var(--ticket-notch-radius) - 0.5px),
+      #000 var(--ticket-notch-radius)
+    ),
+    radial-gradient(
+      circle var(--ticket-notch-radius) at 100% var(--ticket-notch-y),
+      transparent calc(var(--ticket-notch-radius) - 0.5px),
+      #000 var(--ticket-notch-radius)
+    );
+  mask-composite: intersect;
+}
+
+.ticket-card {
+  --ticket-notch-y: calc(100% - 52px);
+}
+
+.collection-filter-panel {
+  --ticket-notch-y: calc(100% - 41px);
+  --ticket-notch-radius: 10px;
+  --ticket-corner-radius: 10px;
+  mask-image:
+    radial-gradient(
+      circle var(--ticket-notch-radius) at 0 var(--ticket-notch-y),
+      transparent calc(var(--ticket-notch-radius) - 0.5px),
+      #000 var(--ticket-notch-radius)
+    ),
+    radial-gradient(
+      circle var(--ticket-notch-radius) at 100% var(--ticket-notch-y),
+      transparent calc(var(--ticket-notch-radius) - 0.5px),
+      #000 var(--ticket-notch-radius)
+    ),
+    radial-gradient(
+      circle var(--ticket-corner-radius) at 0 0,
+      transparent calc(var(--ticket-corner-radius) - 0.5px),
+      #000 var(--ticket-corner-radius)
+    ),
+    radial-gradient(
+      circle var(--ticket-corner-radius) at 100% 0,
+      transparent calc(var(--ticket-corner-radius) - 0.5px),
+      #000 var(--ticket-corner-radius)
+    ),
+    radial-gradient(
+      circle var(--ticket-corner-radius) at 0 100%,
+      transparent calc(var(--ticket-corner-radius) - 0.5px),
+      #000 var(--ticket-corner-radius)
+    ),
+    radial-gradient(
+      circle var(--ticket-corner-radius) at 100% 100%,
+      transparent calc(var(--ticket-corner-radius) - 0.5px),
+      #000 var(--ticket-corner-radius)
+    );
+  mask-composite: intersect;
+}
+
+.ticket-cutout-corners {
+  --ticket-corner-radius: 10px;
+  mask-image:
+    radial-gradient(
+      circle var(--ticket-corner-radius) at 0 0,
+      transparent calc(var(--ticket-corner-radius) - 0.5px),
+      #000 var(--ticket-corner-radius)
+    ),
+    radial-gradient(
+      circle var(--ticket-corner-radius) at 100% 0,
+      transparent calc(var(--ticket-corner-radius) - 0.5px),
+      #000 var(--ticket-corner-radius)
+    ),
+    radial-gradient(
+      circle var(--ticket-corner-radius) at 0 100%,
+      transparent calc(var(--ticket-corner-radius) - 0.5px),
+      #000 var(--ticket-corner-radius)
+    ),
+    radial-gradient(
+      circle var(--ticket-corner-radius) at 100% 100%,
+      transparent calc(var(--ticket-corner-radius) - 0.5px),
+      #000 var(--ticket-corner-radius)
+    );
+  mask-composite: intersect;
+}
+
+.ticket-corner-tl,
+.ticket-corner-tr,
+.ticket-corner-bl,
+.ticket-corner-br {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.ticket-corner-tl {
+  top: -1px;
+  left: -1px;
+}
+
+.ticket-corner-tr {
+  top: -1px;
+  right: -1px;
+}
+
+.ticket-corner-bl {
+  bottom: -1px;
+  left: -1px;
+}
+
+.ticket-corner-br {
+  bottom: -1px;
+  right: -1px;
+}
+
+.ticket-corner-tl::before,
+.ticket-corner-tr::before,
+.ticket-corner-bl::before,
+.ticket-corner-br::before {
+  content: '';
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid #dcd4c4;
+}
+
+.ticket-corner-tl::before {
+  top: -11px;
+  left: -11px;
+}
+
+.ticket-corner-tr::before {
+  top: -11px;
+  right: -11px;
+}
+
+.ticket-corner-bl::before {
+  bottom: -11px;
+  left: -11px;
+}
+
+.ticket-corner-br::before {
+  bottom: -11px;
+  right: -11px;
+}
+
+.category-form-card {
+  --ticket-notch-y: calc(100% - 49px);
+}
+
+@media (min-width: 640px) {
+  .category-form-card {
+    --ticket-notch-y: calc(100% - 53px);
+  }
+}
+
+.category-card {
+  --ticket-notch-y: calc(100% - 20px);
+}
+
+.auth-ticket-card {
+  --ticket-notch-y: calc(100% - 48px);
+}
+
+.ticket-detail-card {
+  --ticket-notch-y: calc(100% - 48px);
+}
+
+.link-form-dialog-card {
+  --ticket-notch-y: calc(100% - 65px);
+}
+
+.category-edit-dialog-card {
+  --ticket-notch-y: calc(100% - 61px);
+}
+
+.tag-edit-dialog-card {
+  --ticket-notch-y: calc(100% - 61px);
+}
+
+.ticket-notch-left,
+.ticket-notch-right {
+  position: absolute;
+  top: 50%;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: transparent;
+  transform: translateY(-50%);
+  z-index: 2;
+}
+
+.ticket-notch-left {
+  left: -10px;
+  border-right: 1px solid #dcd4c4;
+}
+
+.ticket-notch-right {
+  right: -10px;
+  border-left: 1px solid #dcd4c4;
+}
+
+.ticket-tag-chip {
+  --ticket-tag-notch-radius: 10px;
+  mask-image:
+    radial-gradient(
+      circle var(--ticket-tag-notch-radius) at var(--ticket-tag-notch-x) 0,
+      transparent calc(var(--ticket-tag-notch-radius) - 0.5px),
+      #000 var(--ticket-tag-notch-radius)
+    ),
+    radial-gradient(
+      circle var(--ticket-tag-notch-radius) at var(--ticket-tag-notch-x) 100%,
+      transparent calc(var(--ticket-tag-notch-radius) - 0.5px),
+      #000 var(--ticket-tag-notch-radius)
+    );
+  mask-composite: intersect;
+}
+
+.ticket-tag-notch-top,
+.ticket-tag-notch-bottom {
+  position: absolute;
+  z-index: 2;
+  left: var(--ticket-tag-notch-x);
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: transparent;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.ticket-tag-notch-top {
+  top: -10px;
+  border-bottom: 1px solid #dcd4c4;
+}
+
+.ticket-tag-notch-bottom {
+  bottom: -10px;
+  border-top: 1px solid #dcd4c4;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased selection:bg-[#1c1b18] selection:text-[#fdfbf7];
+  }
+}
